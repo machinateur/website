@@ -3,7 +3,7 @@
 #
 # MIT License
 #
-# Copyright (c) 2021-2024 machinateur
+# Copyright (c) 2021-2026 machinateur
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -32,7 +32,7 @@ fi
 
 # enter directory
 cd ./var/build/bootstrap || exit 1
-npm i
+npm i --no-scripts
 
 # replace source style
 cp -f ../../../res/style/bootstrap.scss ./scss/bootstrap.scss
@@ -53,8 +53,6 @@ cp -f ./dist/js/bootstrap.bundle.min.js.map ../../../public/res/script/bootstrap
 
 # exit directory
 cd ../../../
-
-sed -i -e 's/bootstrap\.min\.js\.map/bootstrap\.bundle\.min\.js\.map/g' ./public/res/script/bootstrap.bundle.min.js
 
 # delete source
 #rm -rf ./var/build/bootstrap
